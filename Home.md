@@ -26,13 +26,17 @@ En este proyecto, OpenMP se utilizó dentro del bloque principal del programa (m
 
 ## Funciones
 ### Escala de grises
-La función convierte una imagen a escala de grises recorriendo cada píxel y reemplazando sus colores por un tono gris que representa el promedio de sus componentes rojo, verde y azul. Primero abre el archivo donde se va a guardar la nueva imagen y copia la cabecera del BMP para mantener el formato. Luego hace una copia de los datos de la imagen para no modificar el original. Después, usando dos ciclos for, recorre cada fila y cada grupo de tres bytes (que representan los colores RGB de un píxel), saca el promedio de los tres colores y lo asigna a cada uno de ellos. Así, el color original se reemplaza por un gris que refleja la intensidad del color original. Al final, guarda los nuevos datos en el archivo y libera la memoria usada.
+La función convierte una imagen a escala de grises recorriendo cada píxel y reemplazando sus colores por un tono gris que representa el promedio de sus componentes rojo, verde y azul. Primero abre el archivo donde se va a guardar la nueva imagen y copia la cabecera del BMP para mantener el formato. Luego hace una copia de los datos de la imagen para no modificar el original. Después, usando dos ciclos for, recorre cada fila y cada grupo de tres bytes (que representan los colores RGB de un píxel), saca el promedio de los tres colores y lo asigna a cada uno de ellos. Así, el color original se reemplaza por un gris que refleja la intensidad del color original.
 
 <img width="546" alt="Screenshot 2025-05-27 at 4 29 14 p m" src="https://github.com/user-attachments/assets/d5147058-4a8f-47b2-aec7-78ebb63d7eef" />
 
 ### Blur
 ### Espejo vertical
 ### Espejo horizontal
+De la misma forma que la anterior, esta función abre el archivo de salida y copia la cabecera BMP para mantener el formato de la imagen. Luego, crea un nuevo arreglo donde va a guardar los píxeles modificados. Lo que hace es recorrer cada fila de la imagen, y por cada píxel, calcula su posición opuesta en la misma fila (contando desde el final hacia el inicio) y copia los valores de rojo, verde y azul del píxel original en esa nueva posición. De esta forma, los píxeles de la izquierda terminan en la derecha y viceversa.
+
+<img width="594" alt="Screenshot 2025-05-27 at 4 34 12 p m" src="https://github.com/user-attachments/assets/7d34edf0-c729-476b-b3b6-d7b655cd81fd" />
+
 ### Espejo vertical con escala de grises
 ### Espejo horizontal con escala de grises
 
