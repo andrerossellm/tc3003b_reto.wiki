@@ -47,7 +47,14 @@ De la misma forma que la anterior, esta función abre el archivo de salida y cop
 <img width="594" alt="Screenshot 2025-05-27 at 4 34 12 p m" src="https://github.com/user-attachments/assets/7d34edf0-c729-476b-b3b6-d7b655cd81fd" />
 
 ### Espejo vertical con escala de grises
+Esta función aplica en conjunto los procesos descritos en la función de **escala de grises** y **espejo vertical** con la finalidad de obtener ambos efectos con una pieza de código. 
+
+<img width="916" alt="Screenshot 2025-05-27 at 5 00 56 p m" src="https://github.com/user-attachments/assets/4228bda8-9671-44af-bc65-31f905ec7060" />
+
 ### Espejo horizontal con escala de grises
+Esta función aplica en conjunto los procesos descritos en la función de **escala de grises** y **espejo horizontal** con la finalidad de obtener ambos efectos con una pieza de código. 
+
+<img width="654" alt="Screenshot 2025-05-27 at 5 00 38 p m" src="https://github.com/user-attachments/assets/c3b96eae-55d4-4aa4-ae07-fa3f3f918084" />
 
 ## Arquitectura de la solución
 
