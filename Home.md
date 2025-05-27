@@ -32,6 +32,10 @@ La función convierte una imagen a escala de grises recorriendo cada píxel y re
 
 ### Blur
 ### Espejo vertical
+La función recorre cada fila de la imagen y la copia en la posición contraria dentro del nuevo arreglo de datos, es decir, la fila de arriba se copia abajo y viceversa. Para lograr esto, se calcula el índice de destino (dst_row) como la altura total menos el índice actual menos uno. Luego, con memcpy, se copia toda la fila original en su nueva posición dentro del arreglo mirrorData. Así se obtiene una imagen volteada verticalmente.
+
+<img width="829" alt="Screenshot 2025-05-27 at 4 38 49 p m" src="https://github.com/user-attachments/assets/9a4f8c6b-e37f-42f5-8079-0e613c114dad" />
+
 ### Espejo horizontal
 De la misma forma que la anterior, esta función abre el archivo de salida y copia la cabecera BMP para mantener el formato de la imagen. Luego, crea un nuevo arreglo donde va a guardar los píxeles modificados. Lo que hace es recorrer cada fila de la imagen, y por cada píxel, calcula su posición opuesta en la misma fila (contando desde el final hacia el inicio) y copia los valores de rojo, verde y azul del píxel original en esa nueva posición. De esta forma, los píxeles de la izquierda terminan en la derecha y viceversa.
 
