@@ -31,6 +31,10 @@ La función convierte una imagen a escala de grises recorriendo cada píxel y re
 <img width="546" alt="Screenshot 2025-05-27 at 4 29 14 p m" src="https://github.com/user-attachments/assets/d5147058-4a8f-47b2-aec7-78ebb63d7eef" />
 
 ### Blur
+Esta función cumple con su propósito (blur) tomando una imagen y promediando los colores de los píxeles vecinos alrededor de cada píxel. Para eso, utiliza una "ventana" cuadrada que se desliza por toda la imagen, conocida como kernel. El tamaño de esta ventana se define con el parámetro kernelSize, y afecta directamente cuánto se va a difuminar la imagen: entre más grande sea, más píxeles se toman en cuenta al hacer el promedio y, por lo tanto, más borroso se verá el resultado. Por ejemplo, un kernel de 3x3 solo considera los píxeles cercanos, mientras que uno de 9x9 abarca una zona mucho más amplia, generando un efecto más fuerte. Además, la función suma los valores RGB de todos los píxeles dentro del kernel, calcula su promedio y lo asigna al píxel central. Esto se repite para cada píxel de la imagen, obteniendo el resultado esperado.
+ 
+<img width="683" alt="Screenshot 2025-05-27 at 4 53 59 p m" src="https://github.com/user-attachments/assets/c30746d6-5b5e-4312-bf54-c996bf315288" />
+
 ### Espejo vertical
 La función recorre cada fila de la imagen y la copia en la posición contraria dentro del nuevo arreglo de datos, es decir, la fila de arriba se copia abajo y viceversa. Para lograr esto, se calcula el índice de destino (dst_row) como la altura total menos el índice actual menos uno. Luego, con memcpy, se copia toda la fila original en su nueva posición dentro del arreglo mirrorData. Así se obtiene una imagen volteada verticalmente.
 
