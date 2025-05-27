@@ -28,17 +28,6 @@ En este proyecto, OpenMP se utilizó dentro del bloque principal del programa (m
 ### Escala de grises
 La función convierte una imagen a escala de grises recorriendo cada píxel y reemplazando sus colores por un tono gris que representa el promedio de sus componentes rojo, verde y azul. Primero abre el archivo donde se va a guardar la nueva imagen y copia la cabecera del BMP para mantener el formato. Luego hace una copia de los datos de la imagen para no modificar el original. Después, usando dos ciclos for, recorre cada fila y cada grupo de tres bytes (que representan los colores RGB de un píxel), saca el promedio de los tres colores y lo asigna a cada uno de ellos. Así, el color original se reemplaza por un gris que refleja la intensidad del color original. Al final, guarda los nuevos datos en el archivo y libera la memoria usada.
 
-`    for (int i = 0; i < image->height; i++) {
-        for (int j = 0; j < image->width * 3; j += 3) {
-            int idx = i * image->row_padded + j;
-            unsigned char blue = grayData[idx];
-            unsigned char green = grayData[idx + 1];
-            unsigned char red = grayData[idx + 2];
-            unsigned char gray = (red + green + blue) / 3;
-            grayData[idx] = grayData[idx + 1] = grayData[idx + 2] = gray;
-        }
-    }`
-
 ### Blur
 ### Espejo vertical
 ### Espejo horizontal
