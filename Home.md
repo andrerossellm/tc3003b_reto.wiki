@@ -14,17 +14,22 @@ Este proyecto tiene como objetivo demostrar los beneficios del procesamiento en 
 ## Descripción
 La muestra con la que estaremos trabajando para establecer métricas de desempeño para contrastarlas con otros servicios es un banco de 600 imágenes, a cada una de las cuales se le aplicarán 6 funciones diferentes, obteniendo como resultado 6 imágenes a partir de una sola.
 
-### Alcance 
-
-### Limitaciones
-Dentro de las limitaciones que consideramos para este proyecto en
-
 ## Tecnologías empleadas
+### Librería OpenMPI
+
+## Funciones
+### Escala de grises
+### Blur
+### Espejo vertical
+### Espejo horizontal
+### Espejo vertical con escala de grises
+### Espejo horizontal con escala de grises
 
 ## Arquitectura de la solución
 
-### Física
-### Interna
+### Paralelización
+#### Físico
+#### Interno
 
 ## Métricas de desempeño
 ## Análisis de resultados
