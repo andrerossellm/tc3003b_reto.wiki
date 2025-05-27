@@ -15,7 +15,7 @@ Este proyecto tiene como objetivo demostrar los beneficios del procesamiento en 
 La muestra con la que estaremos trabajando para establecer métricas de desempeño para contrastarlas con otros servicios es un banco de 600 imágenes de gran formato (.bmp), a cada una de las cuales se le aplicarán 6 funciones diferentes, obteniendo como resultado 6 imágenes a partir de una sola. Teniendo en cuenta lo anterior, consideraremos como principal punto de referencia el tiempo de procesamiento de dichas imágenes según la arquitectura propuesta, cosa que nos tiene que dejar una referencia bastante clara de si una solución paralizada en términos locales puede llegar a ser superior a una cuya principal fuente de soporte se encuentra en los servicios ofrecidos por una gran compañía, siendo el principal ejemplo AWS, la cual ofrece tanto espacio de almacenamiento, como capacidad de procesamiento, métricas que de igual forma se están comparando a continuación con la presente solución.
 
 ## Tecnologías empleadas
-### Librería OpenMPI
+### Librería OpenMP
 
 ## Funciones
 ### Escala de grises
