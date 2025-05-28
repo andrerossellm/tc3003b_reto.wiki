@@ -65,7 +65,7 @@ En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
 
 <img width="423" alt="Screenshot 2025-05-28 at 4 01 00 p m" src="https://github.com/user-attachments/assets/0e9b3f98-3369-42de-a509-3b4189a282a3" />
 
-No obstante, el hecho de que las computadoras se encuentren conectadas dentro de la misma red, es tan solo el primer paso para que estas comiencen a trabajar de forma paralela. Para la parte lógica de esta capa de la solución, se consideró que lo mejor sería implementar un MPICH cluster con Ubuntu, de forma en que pueda existir coherencia con las operaciones de procesamiento que realicen cada una de las computadoras. Para más detalles de la forma en que se configuró el cluster podemos referirnos a la siguiente liga: 
+No obstante, el hecho de que las computadoras se encuentren conectadas dentro de la misma red, es tan solo el primer paso para que estas comiencen a trabajar de forma paralela. Para la parte lógica de esta capa de la solución, se consideró que lo mejor sería implementar un MPICH cluster con Ubuntu, de forma en que pueda existir coherencia con las operaciones de procesamiento que realicen cada una de las computadoras. Para más detalles de la forma en que se configuró el cluster podemos referirnos a la siguiente enlace: [MPI cluster](https://help.ubuntu.com/community/MpichCluster)
 
 #### Interno
 
