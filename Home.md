@@ -57,9 +57,15 @@ Esta función aplica en conjunto los procesos descritos en la función de **esca
 <img width="654" alt="Screenshot 2025-05-27 at 5 00 38 p m" src="https://github.com/user-attachments/assets/c3b96eae-55d4-4aa4-ae07-fa3f3f918084" />
 
 ## Arquitectura de la solución
+Para los propósitos de este proyecto, lo que estamos considerando como una granja de computadoras, es una red de tres PC's conectadas mediante un switch, las cuales poseen direcciones ip de la misma familia, de forma que sea posible comunicarse unas con otras, o siendo más precisos, para que el "maestro" pueda comunicarse con los "esclavos". Como pudo denotarse en el enunciado anterior, la metodología de trabajo que estaremos usando a ambos niveles, tanto de red, como físico, es conocida como "Maestro esclavo", donde un "nodo padre", además de desempeñar las mismas funciones que cualquier otro nodo de la red, tiene la responsabilidad añadida de ser el encargado de designar las tareas que cada uno de los nodos "hijos" tiene que realizar, con lo cual tiene por ende que ser el que más capacidad de procesamiento posea. 
 
 ### Paralelización
 #### Físico
+En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
+
+<img width="423" alt="Screenshot 2025-05-28 at 4 01 00 p m" src="https://github.com/user-attachments/assets/0e9b3f98-3369-42de-a509-3b4189a282a3" />
+
+
 #### Interno
 
 ## Métricas de desempeño
