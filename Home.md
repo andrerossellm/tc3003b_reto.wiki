@@ -66,7 +66,7 @@ En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
 
 No obstante, el hecho de que las computadoras estén conectadas a una misma red representa solo el primer paso para que puedan operar en paralelo. Para la parte lógica, refiriéndonos a nivel de red, se optó por implementar un clúster MPICH sobre Ubuntu, con el fin de garantizar coherencia en las operaciones de procesamiento realizadas por cada equipo. Asimismo, como parte de la configuración de los nodos de la red, se consideró eficiente montar un servicio NFS. Esto permite que todas las computadoras compartan una carpeta común, a la cual pueden enviar las imágenes tras su procesamiento. De este modo, las imágenes resultantes son accesibles desde cualquier equipo, lo que conlleva importantes implicaciones en materia de seguridad de red, las cuales se abordarán a continuación.
 
-#### Configuración del cluster
+#### Configuración del cluster y servicio NFS
 Dentro del archivo de configuración correspondiente a los hosts del sistema (/etc/hosts) definimos las ip's de los nodos que estarán presentes en nuestra red, definiendo como "ub0" al que será el nodo maestro encargado de gestionar a los nodos esclavos. Cabe resaltar que dicha configuración no es exclusiva del nodo maestro y que debe estar presente en todos los dispositivos presentes en la red. 
 
 ```
@@ -77,6 +77,35 @@ Dentro del archivo de configuración correspondiente a los hosts del sistema (/e
 192.168.133.103 ub3
 ```
 
+Al nodo maestro, además de cumplir con su funcionalidad de procesar imágenes y dirigir al resto de nodos esclavos, también tomará el papel como de servidor NFS, entre otras cosas por ser el de más potencia de la red y por ende el más estable. Es por ello que necesitaremos instalar las dependencias necesarias con el comando siguiente.
+
+```
+sudo apt-get install nfs-server
+```
+
+Teniendo en cuenta lo anterior, el resto de los nodos de nuestra red deberán adquirir el papel de clientes de este servicio, por lo que habrá que instalar las dependencias necesarias para ello.
+
+```
+sudo apt-get install nfs-client
+```
+
+Después de instalar las dependencias necesarias, tendremos que configurar la carpeta compartida en el servidor (nodo maestro).
+
+```
+sudo mkdir /mirror
+```
+
+Una vez creada, tendremos que otorgarle permisos los permisos de lectura y escritura correspondientes de forma que los clientes (nodos esclavo) puedan interactuar con ella.
+
+```
+echo "/mirror *(rw,sync)" | sudo tee -a /etc/exports
+```
+
+Finalmente, por parte del servidor tendremos que reiniciar el servicio para aplicar las configuraciones recientes.
+
+```
+sudo service nfs-kernel-server restart
+```
 
 ## Seguridad de la red
 El primer paso de seguridad que se tomó para la creación de esta granja de computadoras fue definir la red sobre la cual operaría como una LAN, en la que todos los dispositivos están conectados físicamente mediante cables Ethernet a un switch centralizado. Esta configuración ofrece como principal ventaja que ningún dispositivo ajeno, que no esté conectado directamente al switch principal, pueda acceder a la red.
