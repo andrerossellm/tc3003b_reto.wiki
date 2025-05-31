@@ -107,6 +107,59 @@ Finalmente, por parte del servidor tendremos que reiniciar el servicio para apli
 sudo service nfs-kernel-server restart
 ```
 
+Una vez configurado el servidor, tendremos que montar la carpeta compartida en los nodos esclavos de forma manual de la siguiente manera:
+
+```
+sudo mount ub0:/mirror /mirror
+```
+
+No obstante, para no tener que hacer esto cada que se haga un boot del sistema, podemos agregar esta línea en este  en el archivo "/etc/fstab ".
+
+```
+/mirror    /mirror    nfs
+```
+
+Posterior a ello, aplicamos la configuración para el montado de la carpeta con el siguiente comando:
+
+```
+sudo mount -a
+```
+
+Ahora, definimos un usuario con el mismo username y userid en cada uno de los nodos, definiendo como su "home directory" la carpeta compartida "/mirror". Teniendo en cuenta esto, tendremos que cambiar el usuario owner de la carpeta mirror por el que recién acabamos de crear. Para este ejemplo es llamado "mpiu".
+
+```
+sudo chown mpiu /mirror
+```
+
+De igual forma es necesario que todos los nodos de la red puedan conectarse por medio de ssh al servidor o nodo maestro, por lo que todos sin excepción deberán de instalar las dependencias correspondientes con el siguiente comando:
+
+```
+sudo apt­-get install openssh-server
+```
+
+Para que los nodos de la red puedan comunicarse sin la necesidad de contraseñas es necesario definir llaves de acceso ssh. El primer paso para ello es iniciar sesión con el usuario que creamos en el nodo maestro. 
+
+```
+su - mpiu
+```
+
+Generación de las llaves.
+
+```
+ssh­-keygen ­-t rsa
+```
+
+Ahora, agregamos nuestra key al folder correspondiente.
+
+```
+cd .ssh
+.ssh$ cat id_rsa.pub >> authorized_keys
+```
+
+Cabe aclarar que como el directorio home de todos los nodos es el mismo (/mirror/mpiu) no es necesario ejecutar estos comandos en todos los nodos. 
+
+
+
 ## Seguridad de la red
 El primer paso de seguridad que se tomó para la creación de esta granja de computadoras fue definir la red sobre la cual operaría como una LAN, en la que todos los dispositivos están conectados físicamente mediante cables Ethernet a un switch centralizado. Esta configuración ofrece como principal ventaja que ningún dispositivo ajeno, que no esté conectado directamente al switch principal, pueda acceder a la red.
 Como medida complementaria, se realizó un proceso de subneteo, de manera que todos los nodos pertenecen a una misma familia de direcciones IP. Esto garantiza que únicamente estos dispositivos puedan comunicarse entre sí, reforzando así la seguridad de la red.
