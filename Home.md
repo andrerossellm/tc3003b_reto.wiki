@@ -64,7 +64,19 @@ En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
 
 <img width="423" alt="Screenshot 2025-05-28 at 4 01 00 p m" src="https://github.com/user-attachments/assets/0e9b3f98-3369-42de-a509-3b4189a282a3" />
 
-No obstante, el hecho de que las computadoras estén conectadas a una misma red representa solo el primer paso para que puedan operar en paralelo. Para la capa lógica de esta solución, se optó por implementar un clúster MPICH sobre Ubuntu, con el fin de garantizar coherencia en las operaciones de procesamiento realizadas por cada equipo. Para más detalles sobre la configuración del clúster, puede consultarse el siguiente enlace: [MPI cluster](https://help.ubuntu.com/community/MpichCluster).
+No obstante, el hecho de que las computadoras estén conectadas a una misma red representa solo el primer paso para que puedan operar en paralelo. Para la parte lógica, refiriéndonos a nivel de red, se optó por implementar un clúster MPICH sobre Ubuntu, con el fin de garantizar coherencia en las operaciones de procesamiento realizadas por cada equipo.
+
+#### Configuración del cluster
+Dentro del archivo de configuración correspondiente a los hosts del sistema definimos las ip's de los nodos que estarán presentes en nuestra red, definiendo como "ub0" al que será el nodo maestro encargado de gestionar a los nodos esclavos.
+
+```
+127.0.0.1     localhost
+192.168.133.100 ub0
+192.168.133.101 ub1
+192.168.133.102 ub2
+192.168.133.103 ub3
+```
+
 Asimismo, como parte de la configuración de los nodos de la red, se consideró eficiente montar un servicio NFS. Esto permite que todas las computadoras compartan una carpeta común, a la cual pueden enviar las imágenes tras su procesamiento. De este modo, las imágenes resultantes son accesibles desde cualquier equipo, lo que conlleva importantes implicaciones en materia de seguridad de red, las cuales se abordarán a continuación.
 
 ## Seguridad de la red
