@@ -60,7 +60,6 @@ Esta función aplica en conjunto los procesos descritos en la función de **esca
 Para los propósitos de este proyecto, lo que estamos considerando como una granja de computadoras, es una red de tres PC's conectadas mediante un switch, las cuales poseen direcciones ip de la misma familia, de forma que sea posible comunicarse unas con otras, o siendo más precisos, para que el "maestro" pueda comunicarse con los "esclavos". Como pudo denotarse en el enunciado anterior, la metodología de trabajo que estaremos usando a ambos niveles, tanto de red, como físico, es conocida como "Maestro esclavo", donde un "nodo padre", además de desempeñar las mismas funciones que cualquier otro nodo de la red, tiene la responsabilidad añadida de ser el encargado de designar las tareas que cada uno de los nodos "hijos" tiene que realizar, con lo cual tiene por ende que ser el que más capacidad de procesamiento posea. 
 
 ### Paralelización
-#### Físico
 En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
 
 <img width="423" alt="Screenshot 2025-05-28 at 4 01 00 p m" src="https://github.com/user-attachments/assets/0e9b3f98-3369-42de-a509-3b4189a282a3" />
@@ -68,7 +67,10 @@ En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
 No obstante, el hecho de que las computadoras estén conectadas a una misma red representa solo el primer paso para que puedan operar en paralelo. Para la capa lógica de esta solución, se optó por implementar un clúster MPICH sobre Ubuntu, con el fin de garantizar coherencia en las operaciones de procesamiento realizadas por cada equipo. Para más detalles sobre la configuración del clúster, puede consultarse el siguiente enlace: [MPI cluster](https://help.ubuntu.com/community/MpichCluster).
 Asimismo, como parte de la configuración de los nodos de la red, se consideró eficiente montar un servicio NFS. Esto permite que todas las computadoras compartan una carpeta común, a la cual pueden enviar las imágenes tras su procesamiento. De este modo, las imágenes resultantes son accesibles desde cualquier equipo, lo que conlleva importantes implicaciones en materia de seguridad de red, las cuales se abordarán a continuación.
 
-#### Interno
+## Seguridad de la red
+El primer paso de seguridad que se tomó para la creación de esta granja de computadoras fue definir la red sobre la cual operaría como una LAN, en la que todos los dispositivos están conectados físicamente mediante cables Ethernet a un switch centralizado. Esta configuración ofrece como principal ventaja que ningún dispositivo ajeno, que no esté conectado directamente al switch principal, pueda acceder a la red.
+Como medida complementaria, se realizó un proceso de subneteo, de manera que todos los nodos pertenecen a una misma familia de direcciones IP. Esto garantiza que únicamente estos dispositivos puedan comunicarse entre sí, reforzando así la seguridad de la red.
+Por otro lado, y como se mencionó en secciones anteriores, se implementó un servicio NFS que permite a todos los nodos compartir una carpeta común, en la cual se almacenan las imágenes procesadas. Este aspecto es especialmente relevante para la seguridad de la información contenida en la red, ya que, en caso de que alguno de los nodos falle o se apague, las imágenes seguirán estando disponibles desde los nodos restantes gracias a dicha carpeta compartida. El hecho de que la información esté distribuida de esta manera en la red disminuye significativamente el riesgo de pérdida de datos, lo cual representa una gran ventaja de nuestra solución.
 
 ## Métricas de desempeño
 ## Análisis de resultados
