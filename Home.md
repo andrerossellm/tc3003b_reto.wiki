@@ -158,7 +158,107 @@ cd .ssh
 
 Cabe aclarar que como el directorio home de todos los nodos es el mismo (/mirror/mpiu) no es necesario ejecutar estos comandos en todos los nodos. 
 
+Es en este punto cuando podemos la conectividad a cualquiera de nuestros nodos mediante SSH mediante el siguiente comando.
 
+```
+ssh ub1 hostname
+```
+
+En caso de que cada intento de conexión solicite una contraseña se deberá de realizar la siguiente instalación en el nodo maestro.
+
+```
+sudo apt-get install keychain
+```
+
+De igual forma, para indicarle a nuestro sistema donde se encuentran las llaves de acceso e inicializar el agente ssh de forma automatica tendremos que agregar lo siguiente en el archivo "~/.bashrc"
+
+```
+if type keychain >/dev/null 2>/dev/null; then
+  keychain --nogui -q id_rsa
+  [ -f ~/.keychain/${HOSTNAME}-sh ] && . ~/.keychain/${HOSTNAME}-sh
+  [ -f ~/.keychain/${HOSTNAME}-sh-gpg ] && . ~/.keychain/${HOSTNAME}-sh-gpg
+fi
+```
+
+De igual forma, para ver los cambios reflejados tendremos que cerrar nuestra sesión en la terminal o bien ejecutar lo siguiente.
+
+```
+source ~/.bashrc 
+```
+
+Para poder compilar nuestro codigo en el nodo maestro es necesario instalar el compilador correspondiente, es recomendable realizar la instalación dentro del directorio compartido "/mirror" ya que de esta forma los demás nodos también podrán disponer de el.
+
+```
+sudo apt-get install build-essential
+```
+
+De la misma forma que el compilador, es necesario tener la implementación de MPI instalada en cada uno de nuestros nodos.
+
+```
+sudo apt-get install mpich2
+```
+
+Para comprobar que la instalación fue exitosa, podemos ejecutar lo siguiente en cada uno de los nodos de la red.
+
+```
+which mpiexec
+which mpirun
+```
+
+Ahora, creamos un archivo llamado "machinefile" en el directorio home del usuario dedicado que creamos en pasos anteriores. Dicho archivo contendrá el nombre del nodo seguido de los procesos que llevará a cabo.
+
+```
+ub3:4  # this will spawn 4 processes on ub3
+ub2:2  # this will spawn 2 processes on ub2
+ub1    # this will spawn 1 process on ub1
+ub0    # this will spawn 1 process on ub0
+```
+
+Finalmente, para realizar pruebas podemos crear el siguiente archivo en nuestra carpeta compartida "/mirror"
+
+```
+#include <stdio.h>
+#include <mpi.h>
+
+int main(int argc, char** argv) {
+    int myrank, nprocs;
+
+    MPI_Init(&argc, &argv);
+    MPI_Comm_size(MPI_COMM_WORLD, &nprocs);
+    MPI_Comm_rank(MPI_COMM_WORLD, &myrank);
+
+    printf("Hello from processor %d of %d\n", myrank, nprocs);
+
+    MPI_Finalize();
+    return 0;
+}
+```
+
+Lo compilamos de esta forma.
+
+```
+mpiu@ub0:~$ mpicc mpi_hello.c -o mpi_hello
+```
+
+Y lo ejecutamos con lo siguiente, donde "-n" representa el numero de procesos que se llevarán a cabo y se distribuirán en los nodos de la red.
+
+```
+mpiu@ub0:~$ mpiexec -n 8 -f machinefile ./mpi_hello
+
+```
+
+Si el output se ve de la siguiente manera significará que hemos configurado nuestro cluster de forma exitosa.
+
+```
+Hello from processor 0 of 8
+Hello from processor 1 of 8
+Hello from processor 2 of 8
+Hello from processor 3 of 8
+Hello from processor 4 of 8
+Hello from processor 5 of 8
+Hello from processor 6 of 8
+Hello from processor 7 of 8
+```
 
 ## Seguridad de la red
 El primer paso de seguridad que se tomó para la creación de esta granja de computadoras fue definir la red sobre la cual operaría como una LAN, en la que todos los dispositivos están conectados físicamente mediante cables Ethernet a un switch centralizado. Esta configuración ofrece como principal ventaja que ningún dispositivo ajeno, que no esté conectado directamente al switch principal, pueda acceder a la red.
