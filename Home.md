@@ -691,6 +691,8 @@ Como se podrá intuir en este punto, uno de los puntos focales del proyecto es e
 
 <img width="636" alt="Screenshot 2025-06-01 at 4 33 45 p m" src="https://github.com/user-attachments/assets/576a1c83-858d-4d78-821d-7d0a66c4df18" />
 
+Según lo observado después de realizar las pruebas correspondientes se pueden inferir dos cosas: que el tiempo de ejecución se ve reducido considerablemente al aumentar el número de threads hasta un rango de 10, y que los costos operativos de una ejecución con las características específicas de esta muestra favorecen ampliamente al procesamiento local en paralelo sobre los servicios de AWS. Bajo estas condiciones, la ejecución local resulta ser la opción más conveniente desde el punto de vista económico para tareas similares.
+
 ## Análisis de resultados
 ## Conclusiones
 
