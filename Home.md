@@ -665,21 +665,20 @@ Días por año: 260
 **300 W (0.3 kWh)**
 * Costo por hora = 0.3 × 0.809 = .2427
 * Costo diario = 0.2427 × 8 = .9416
-* Costo anual = 1.9416 × 260 = 04.82 MXN
+* Costo anual = 1.9416 × 260 = 504.82 MXN
 
 **55 W (0.055 kWh)**
 * Costo por hora = 0.055 × 0.809 = .044495
 * Costo diario = 0.044495 × 8 = .35596
-* Costo anual = 0.35596 × 260 = 2.55 MXN
+* Costo anual = 0.35596 × 260 = 92.55 MXN
 
 **500 W (0.5 kWh)**
 * Costo por hora = 0.5 × 0.809 = .4045
 * Costo diario = 0.4045 × 8 = .236
-* Costo anual = 3.236 × 260 = 40.96 MXN
+* Costo anual = 3.236 × 260 = 840.96 MXN
 
 **Total anual**
 $504.82 + $92.55 + $840.96 = $1,438.33 MXN
-
 
 ## Métricas de desempeño
 ## Análisis de resultados
