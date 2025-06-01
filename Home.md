@@ -648,10 +648,15 @@ No obstante, es importante aclarar que si tomamos en cuenta los costos por mante
 
 <img width="1342" alt="Screenshot 2025-06-01 at 2 45 27 p m" src="https://github.com/user-attachments/assets/f0c232d5-27ba-4736-a10b-5a974dc755e1" />
 
+[Workstation Lenovo](https://www.cyberpuerta.mx/Computadoras/Workstations/Workstation-Lenovo-ThinkStation-P3-Tiny-Intel-Core-i7-14700-16GB-512GB-SSD-NVIDIA-T400-Windows-11-Pro.html)
+
 <img width="1333" alt="Screenshot 2025-06-01 at 2 45 47 p m" src="https://github.com/user-attachments/assets/81c7811e-714b-4457-9189-6b66774afd81" />
+
+[Mini PC Lanix Titan Mini](https://www.cyberpuerta.mx/Computadoras/Mini-PC-s/Mini-PC-Lanix-Titan-Mini-Intel-Core-i3-1215U-16GB-512GB-SSD-sin-Sistema-Operativo.html)
 
 <img width="1353" alt="Screenshot 2025-06-01 at 2 46 21 p m" src="https://github.com/user-attachments/assets/587da063-3cbe-4bea-a96d-6a848fa7cd06" />
 
+[Computadora Xtreme PC Gaming Dragonfly White](https://www.cyberpuerta.mx/Computadoras/PC-s-de-Escritorio/Computadora-Xtreme-PC-Gaming-Dragonfly-White-AMD-Ryzen-5-8500G-32GB-1TB-SSD-Wi-Fi-Windows-11-Prueba-Teclado-Mouse-Monitor-de-23-8.html)
 
 
 ## Métricas de desempeño
