@@ -269,7 +269,7 @@ Hello from processor 6 of 8
 Hello from processor 7 of 8
 ```
 
-### Nivel de código
+### Nivel de procesos
 
 Como se mencionó anteriormente MPI es la librería encargada de distribuir las imágenes entre procesos. Si bien, en este punto contamos con el cluster configurado, es necesario aportar las directivas en nuestro código fuente, en este caso dentro del archivo principal, "main.c". 
 
@@ -374,6 +374,38 @@ En lo que a los nodos esclavos se respecta, el código continuación es el que d
         MPI_Send(&local_read_pixels, 1, MPI_LONG, 0, 0, MPI_COMM_WORLD);
         MPI_Send(&local_written_images, 1, MPI_LONG, 0, 0, MPI_COMM_WORLD);
     }
+```
+
+### Nivel de threads
+Como se mencionó en secciones anteriores, para el manejo de threads de cada uno de los nodos de la red se empleo l librería OpenMP. En el archivo "main.c" de nuestro proyecto encontramos el siguiente statement, el cual determina el número de threads con el que estarán operando cada uno de los equipos, el cual será de 10, debido a que son los que se encuentran disponibles en los procesadores en cuestión. 
+
+```
+omp_set_num_threads(NUM_THREADS);
+```
+
+Una vez se ha determinado el número de threads con el que se estará trabajando, encontramos la pieza clave para la paralelización (al menos en este nivel), la cual emplea la función ```#pragma omp parallel sections```para lanzar un grupo de hilos y asignarlo a diferentes secciones para que se ejecuten en paralelo. Cabe resaltar que cada sección es independiente y realiza una tarea distinta sobre la imagen original. 
+
+```
+#pragma omp parallel sections
+{
+    #pragma omp section
+    convertir_a_grises(&image, gray_out);
+
+    #pragma omp section
+    crear_espejo_horizontal(&image, hmirror_out);
+
+    #pragma omp section
+    crear_espejo_vertical(&image, vmirror_out);
+
+    #pragma omp section
+    convertir_grises_y_espejo_vertical(&image, gray_vmirror_out);
+
+    #pragma omp section
+    convertir_grises_y_espejo_horizontal(&image, gray_hmirror_out);
+
+    #pragma omp section
+    blur(&image, 21, blur_out);
+}
 ```
 
 ## Seguridad de la red
