@@ -625,11 +625,17 @@ Como se mencionó en la introducción de esta wiki, el principal objetivo de est
 * Almacenamiento: 50 GB en EBS
 * Transferencia de datos: Sin tráfico entrante, saliente ni intra-región
 
+**Costo mensual de la instancia**
+* 86.93 USD
+
+**Costo anual de la instancia**
+* 1043.16 USD / 20,497.83 MXN 
+
 Por otro lado, los dos equipos que componen la granja de computadoras tienen las siguientes características:
 
 **MacBookPro 2024 (Nodo maestro)**
 * Procesador: Apple M4
-* Núcleos de CPU: 10 (6 de alto rendimiento y 4 de eficiencia)
+* Núcleos de CPU: 10 
 * Núcleos de GPU: 16
 * Threads físicos: 10
 * Memoria RAM: 16 GB (unificada)
@@ -680,7 +686,10 @@ Días por año: 260
 **Total anual**
 $504.82 + $92.55 + $840.96 = $1,438.33 MXN
 
+
+
 ## Métricas de desempeño
+
 ## Análisis de resultados
 ## Conclusiones
 
