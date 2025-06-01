@@ -686,9 +686,10 @@ Días por año: 260
 **Total anual**
 $504.82 + $92.55 + $840.96 = $1,438.33 MXN
 
-
-
 ## Métricas de desempeño
+Como se podrá intuir en este punto, uno de los puntos focales del proyecto es el número de threads con el que se lleva a cabo el procesamiento de las imágenes. Es por ello que para denotar la mejora en el tiempo al usar paralelización,realizamos diferentes ejecuciones variando el número de threads, de forma en que se pueda apreciar la diferencia entre usar esta metodología y no hacerlo. Dichas métricas se obtuvieron usando como muestra un banco de 100 imágenes un kernel size de 21, esto para que las ejecuciones no fueran tan tardadas, de forma que pudiéramos obtener prontos resultados. 
+
+<img width="636" alt="Screenshot 2025-06-01 at 4 33 45 p m" src="https://github.com/user-attachments/assets/576a1c83-858d-4d78-821d-7d0a66c4df18" />
 
 ## Análisis de resultados
 ## Conclusiones
