@@ -28,33 +28,220 @@ En este proyecto, OpenMP se utilizó dentro del bloque principal del programa (m
 ### Escala de grises
 La función convierte una imagen a escala de grises recorriendo cada píxel y reemplazando sus colores por un tono gris que representa el promedio de sus componentes rojo, verde y azul. Primero abre el archivo donde se va a guardar la nueva imagen y copia la cabecera del BMP para mantener el formato. Luego hace una copia de los datos de la imagen para no modificar el original. Después, usando dos ciclos for, recorre cada fila y cada grupo de tres bytes (que representan los colores RGB de un píxel), saca el promedio de los tres colores y lo asigna a cada uno de ellos. Así, el color original se reemplaza por un gris que refleja la intensidad del color original.
 
-<img width="546" alt="Screenshot 2025-05-27 at 4 29 14 p m" src="https://github.com/user-attachments/assets/d5147058-4a8f-47b2-aec7-78ebb63d7eef" />
+```
+void convertir_a_grises(const Image *image, const char *outputPath) {
+    FILE *out = fopen(outputPath, "wb");
+    if (!out) {
+        perror("Error creando imagen de salida");
+        return;
+    }
+
+    fwrite(image->header, sizeof(unsigned char), 54, out);
+
+    unsigned char *grayData = malloc(image->data_size);
+    memcpy(grayData, image->data, image->data_size);
+
+    for (int i = 0; i < image->height; i++) {
+        for (int j = 0; j < image->width * 3; j += 3) {
+            int idx = i * image->row_padded + j;
+            unsigned char blue = grayData[idx];
+            unsigned char green = grayData[idx + 1];
+            unsigned char red = grayData[idx + 2];
+            unsigned char gray = (red + green + blue) / 3;
+            grayData[idx] = grayData[idx + 1] = grayData[idx + 2] = gray;
+        }
+    }
+
+    fwrite(grayData, sizeof(unsigned char), image->data_size, out);
+    free(grayData);
+    fclose(out);
+}
+```
 
 ### Blur
 Esta función cumple con su propósito (blur) tomando una imagen y promediando los colores de los píxeles vecinos alrededor de cada píxel. Para eso, utiliza una "ventana" cuadrada que se desliza por toda la imagen, conocida como kernel. El tamaño de esta ventana se define con el parámetro kernelSize, y afecta directamente cuánto se va a difuminar la imagen: entre más grande sea, más píxeles se toman en cuenta al hacer el promedio y, por lo tanto, más borroso se verá el resultado. Por ejemplo, un kernel de 3x3 solo considera los píxeles cercanos, mientras que uno de 9x9 abarca una zona mucho más amplia, generando un efecto más fuerte. Además, la función suma los valores RGB de todos los píxeles dentro del kernel, calcula su promedio y lo asigna al píxel central. Esto se repite para cada píxel de la imagen, obteniendo el resultado esperado.
  
+```
+void blur(const Image *image, int kernelSize, const char *outputPath) {
+    FILE *out = fopen(outputPath, "wb");
+    if (!out) {
+        perror("Error creando imagen de salida");
+        return;
+    }
 
-<img width="683" alt="Screenshot 2025-05-27 at 4 53 59 p m" src="https://github.com/user-attachments/assets/c30746d6-5b5e-4312-bf54-c996bf315288" />
+    fwrite(image->header, sizeof(unsigned char), 54, out);
+
+    unsigned char *blurred = malloc(image->data_size);
+    memcpy(blurred, image->data, image->data_size);
+
+    int radius = kernelSize / 2;
+
+    for (int y = 0; y < image->height; y++) {
+        for (int x = 0; x < image->width; x++) {
+            int rSum = 0, gSum = 0, bSum = 0, count = 0;
+
+            for (int ky = -radius; ky <= radius; ky++) {
+                for (int kx = -radius; kx <= radius; kx++) {
+                    int i = y + ky, j = x + kx;
+                    if (i < 0 || i >= image->height || j < 0 || j >= image->width) continue;
+                    int idx = i * image->row_padded + j * 3;
+                    bSum += image->data[idx];
+                    gSum += image->data[idx + 1];
+                    rSum += image->data[idx + 2];
+                    count++;
+                }
+            }
+
+            int idx = y * image->row_padded + x * 3;
+            blurred[idx] = bSum / count;
+            blurred[idx + 1] = gSum / count;
+            blurred[idx + 2] = rSum / count;
+        }
+    }
+
+    fwrite(blurred, sizeof(unsigned char), image->data_size, out);
+    free(blurred);
+    fclose(out);
+}
+```
 
 ### Espejo vertical
 La función recorre cada fila de la imagen y la copia en la posición contraria dentro del nuevo arreglo de datos, es decir, la fila de arriba se copia abajo y viceversa. Para lograr esto, se calcula el índice de destino (dst_row) como la altura total menos el índice actual menos uno. Luego, con memcpy, se copia toda la fila original en su nueva posición dentro del arreglo mirrorData. Así se obtiene una imagen volteada verticalmente.
 
-<img width="829" alt="Screenshot 2025-05-27 at 4 38 49 p m" src="https://github.com/user-attachments/assets/9a4f8c6b-e37f-42f5-8079-0e613c114dad" />
+```
+void crear_espejo_vertical(const Image *image, const char *outputPath) {
+    FILE *out = fopen(outputPath, "wb");
+    if (!out) {
+        perror("Error creando imagen de salida");
+        return;
+    }
+
+    fwrite(image->header, sizeof(unsigned char), 54, out);
+
+    unsigned char *mirrorData = malloc(image->data_size);
+    for (int i = 0; i < image->height; i++) {
+        int dst_row = image->height - 1 - i;
+        memcpy(&mirrorData[dst_row * image->row_padded], &image->data[i * image->row_padded], image->row_padded);
+    }
+
+    fwrite(mirrorData, sizeof(unsigned char), image->data_size, out);
+    free(mirrorData);
+    fclose(out);
+}
+```
 
 ### Espejo horizontal
 De la misma forma que la anterior, esta función abre el archivo de salida y copia la cabecera BMP para mantener el formato de la imagen. Luego, crea un nuevo arreglo donde va a guardar los píxeles modificados. Lo que hace es recorrer cada fila de la imagen, y por cada píxel, calcula su posición opuesta en la misma fila (contando desde el final hacia el inicio) y copia los valores de rojo, verde y azul del píxel original en esa nueva posición. De esta forma, los píxeles de la izquierda terminan en la derecha y viceversa.
 
-<img width="594" alt="Screenshot 2025-05-27 at 4 34 12 p m" src="https://github.com/user-attachments/assets/7d34edf0-c729-476b-b3b6-d7b655cd81fd" />
+```
+void crear_espejo_horizontal(const Image *image, const char *outputPath) {
+    FILE *out = fopen(outputPath, "wb");
+    if (!out) {
+        perror("Error creando imagen de salida");
+        return;
+    }
+
+    fwrite(image->header, sizeof(unsigned char), 54, out);
+
+    unsigned char *mirrorData = malloc(image->data_size);
+    for (int i = 0; i < image->height; i++) {
+        for (int j = 0; j < image->width; j++) {
+            int idx = i * image->row_padded + j * 3;
+            int midx = i * image->row_padded + (image->width - j - 1) * 3;
+            mirrorData[midx] = image->data[idx];
+            mirrorData[midx + 1] = image->data[idx + 1];
+            mirrorData[midx + 2] = image->data[idx + 2];
+        }
+    }
+
+    fwrite(mirrorData, sizeof(unsigned char), image->data_size, out);
+    free(mirrorData);
+    fclose(out);
+}
+```
 
 ### Espejo vertical con escala de grises
 Esta función aplica en conjunto los procesos descritos en la función de **escala de grises** y **espejo vertical** con la finalidad de obtener ambos efectos con una pieza de código. 
 
-<img width="916" alt="Screenshot 2025-05-27 at 5 00 56 p m" src="https://github.com/user-attachments/assets/4228bda8-9671-44af-bc65-31f905ec7060" />
+```
+void convertir_grises_y_espejo_vertical(const Image *image, const char *outputPath) {
+    FILE *out = fopen(outputPath, "wb");
+    if (!out) {
+        perror("Error creando imagen de salida");
+        return;
+    }
+
+    fwrite(image->header, sizeof(unsigned char), 54, out);
+
+    unsigned char *processedData = malloc(image->data_size);
+
+    for (int i = 0; i < image->height; i++) {
+        for (int j = 0; j < image->width; j++) {
+            int idx = i * image->row_padded + j * 3;
+            unsigned char blue = image->data[idx];
+            unsigned char green = image->data[idx + 1];
+            unsigned char red = image->data[idx + 2];
+            unsigned char gray = (red + green + blue) / 3;
+            processedData[idx] = processedData[idx + 1] = processedData[idx + 2] = gray;
+        }
+    }
+
+    unsigned char *finalData = malloc(image->data_size);
+    for (int i = 0; i < image->height; i++) {
+        int dst_row = image->height - 1 - i;
+        memcpy(&finalData[dst_row * image->row_padded], &processedData[i * image->row_padded], image->row_padded);
+    }
+
+    fwrite(finalData, sizeof(unsigned char), image->data_size, out);
+    free(processedData);
+    free(finalData);
+    fclose(out);
+}
+
+```
 
 ### Espejo horizontal con escala de grises
 Esta función aplica en conjunto los procesos descritos en la función de **escala de grises** y **espejo horizontal** con la finalidad de obtener ambos efectos con una pieza de código. 
 
-<img width="654" alt="Screenshot 2025-05-27 at 5 00 38 p m" src="https://github.com/user-attachments/assets/c3b96eae-55d4-4aa4-ae07-fa3f3f918084" />
+```
+void convertir_grises_y_espejo_horizontal(const Image *image, const char *outputPath) {
+    FILE *out = fopen(outputPath, "wb");
+    if (!out) {
+        perror("Error creando imagen de salida");
+        return;
+    }
+
+    fwrite(image->header, sizeof(unsigned char), 54, out);
+
+    unsigned char *processedData = malloc(image->data_size);
+
+    for (int i = 0; i < image->height; i++) {
+        for (int j = 0; j < image->width; j++) {
+            int idx = i * image->row_padded + j * 3;
+            unsigned char blue = image->data[idx];
+            unsigned char green = image->data[idx + 1];
+            unsigned char red = image->data[idx + 2];
+            unsigned char gray = (red + green + blue) / 3;
+            processedData[idx] = processedData[idx + 1] = processedData[idx + 2] = gray;
+        }
+    }
+
+    unsigned char *finalData = malloc(image->data_size);
+    for (int i = 0; i < image->height; i++) {
+        for (int j = 0; j < image->width; j++) {
+            int src_idx = i * image->row_padded + j * 3;
+            int dst_idx = i * image->row_padded + (image->width - j - 1) * 3;
+            finalData[dst_idx] = processedData[src_idx];
+            finalData[dst_idx + 1] = processedData[src_idx + 1];
+            finalData[dst_idx + 2] = processedData[src_idx + 2];
+        }
+    }
+
+    fwrite(finalData, sizeof(unsigned char), image->data_size, out);
+    free(processedData);
+    free(finalData);
+    
+```
 
 ## Paralelización
 Para los propósitos de este proyecto, lo que estamos considerando como una granja de computadoras, es una red de tres PC's conectadas mediante un switch, las cuales poseen direcciones ip de la misma familia, de forma que sea posible comunicarse unas con otras, o siendo más precisos, para que el "maestro" pueda comunicarse con los "esclavos". Como pudo denotarse en el enunciado anterior, la metodología de trabajo que estaremos usando a ambos niveles, tanto de red, como físico, es conocida como "Maestro esclavo", donde un "nodo padre", además de desempeñar las mismas funciones que cualquier otro nodo de la red, tiene la responsabilidad añadida de ser el encargado de designar las tareas que cada uno de los nodos "hijos" tiene que realizar, con lo cual tiene por ende que ser el que más capacidad de procesamiento posea. 
