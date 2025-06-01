@@ -56,10 +56,9 @@ Esta función aplica en conjunto los procesos descritos en la función de **esca
 
 <img width="654" alt="Screenshot 2025-05-27 at 5 00 38 p m" src="https://github.com/user-attachments/assets/c3b96eae-55d4-4aa4-ae07-fa3f3f918084" />
 
-## Arquitectura de la solución
+## Paralelización
 Para los propósitos de este proyecto, lo que estamos considerando como una granja de computadoras, es una red de tres PC's conectadas mediante un switch, las cuales poseen direcciones ip de la misma familia, de forma que sea posible comunicarse unas con otras, o siendo más precisos, para que el "maestro" pueda comunicarse con los "esclavos". Como pudo denotarse en el enunciado anterior, la metodología de trabajo que estaremos usando a ambos niveles, tanto de red, como físico, es conocida como "Maestro esclavo", donde un "nodo padre", además de desempeñar las mismas funciones que cualquier otro nodo de la red, tiene la responsabilidad añadida de ser el encargado de designar las tareas que cada uno de los nodos "hijos" tiene que realizar, con lo cual tiene por ende que ser el que más capacidad de procesamiento posea. 
 
-### Paralelización
 En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
 
 <img width="423" alt="Screenshot 2025-05-28 at 4 01 00 p m" src="https://github.com/user-attachments/assets/0e9b3f98-3369-42de-a509-3b4189a282a3" />
@@ -268,6 +267,113 @@ Hello from processor 4 of 8
 Hello from processor 5 of 8
 Hello from processor 6 of 8
 Hello from processor 7 of 8
+```
+
+### Nivel de código
+
+Como se mencionó anteriormente MPI es la librería encargada de distribuir las imágenes entre procesos. Si bien, en este punto contamos con el cluster configurado, es necesario aportar las directivas en nuestro código fuente, en este caso dentro del archivo principal, "main.c". 
+
+Primero inicializamos al librería y obtenemos los valores de rank y size, donde el primero representa el identificador del proceso actual y el segundo el número total de procesos. Siendo "rank = 0" el nodo maestro. 
+
+```
+int rank, size;
+MPI_Init(&argc, &argv);
+MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+MPI_Comm_size(MPI_COMM_WORLD, &size);
+```
+
+Posterior a ello, el nodo accede al directorio accede al directorio donde se encuentran almacenadas las imágenes .bmp a procesar, guardándolas en un array.
+
+```
+        while ((in_file = readdir(FD))) {
+            if (!strcmp(in_file->d_name, ".") || !strcmp(in_file->d_name, ".."))
+                continue;
+
+            if (strstr(in_file->d_name, ".bmp") != NULL) {
+                filenames[file_count] = strdup(in_file->d_name);
+                file_count++;
+            }
+``` 
+
+Una vez recolectadas las imágenes, estan se envían a los esclavos.
+
+```
+        for (int i = 1; i < size && next_file < file_count; i++) {
+            MPI_Send(filenames[next_file], strlen(filenames[next_file]) + 1, MPI_CHAR, i, TAG_FILENAME, MPI_COMM_WORLD);
+            next_file++;
+        }
+```
+
+Una vez hecho esto, declaramos un bucle while el cual será el que nos permita hacer la asignación dinámica de procesos a los esclavos, donde cada esclavo indica el momento en el que terminó de procesar una imagen y en dado caso de que todavía queden imágenes por procesar, se le asigna una nueva inmediatamente.
+
+```
+        while (processed_count < total_images) {
+            char done_signal[1];
+            MPI_Status status;
+            MPI_Recv(done_signal, 1, MPI_CHAR, MPI_ANY_SOURCE, TAG_DONE, MPI_COMM_WORLD, &status);
+            int slave = status.MPI_SOURCE;
+            processed_count++;
+            printf("PROGRESS: %d/%d\n", processed_count, total_images);
+            fflush(stdout); 
+
+            if (next_file < file_count) {
+                MPI_Send(filenames[next_file], strlen(filenames[next_file]) + 1, MPI_CHAR, slave, TAG_FILENAME, MPI_COMM_WORLD);
+                next_file++;
+            } else {
+                MPI_Send(NULL, 0, MPI_CHAR, slave, TAG_FILENAME, MPI_COMM_WORLD);
+            }
+        }
+```
+
+Si bien, en el bucle anterior ya se enviaron señales a los esclavos para detenerse, es necesario asegurarnos que no haya quedado ninguno sin una señal para detenerse por que posterior al while se ejecuta lo siguiente.
+
+```
+for (int i = 1; i < size; i++) {
+    MPI_Send(NULL, 0, MPI_CHAR, i, TAG_FILENAME, MPI_COMM_WORLD);
+}
+
+```
+
+Posterior a ello, recolectamos las estadísticas de cada uno de los esclavos, las cuales corresponden a los píxeles que leyeron, así como a los que escribieron.
+
+```
+for (int i = 1; i < size; i++) {
+    long slave_pixels, slave_outputs;
+
+    MPI_Recv(&slave_pixels, 1, MPI_LONG, i, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+    MPI_Recv(&slave_outputs, 1, MPI_LONG, i, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+
+    total_read_pixels += slave_pixels;
+    total_written_images += slave_outputs;
+}
+
+```
+
+En lo que a los nodos esclavos se respecta, el código continuación es el que dicta sus funciones, dentro de las cuales encontramos el recibir las imágenes para procesar desde el maestro, aplicar las funciones a cada una de las imágenes de forma local, informar al maestro de cuando ha terminado de procesar cada una de las imágenes, recibir la señal de finalización por parte del maestro, para después enviar las estadísticas correspondientes.
+
+```
+    } else {
+        // SLAVE PROCESS
+        while (1) {
+            char filename[256];
+            MPI_Status status;
+            MPI_Recv(filename, 256, MPI_CHAR, 0, TAG_FILENAME, MPI_COMM_WORLD, &status);
+
+            int count;
+            MPI_Get_count(&status, MPI_CHAR, &count);
+            if (count == 0) break;
+
+            char filepath[512];
+            snprintf(filepath, sizeof(filepath), "%s/%s", image_directory, filename);
+            process_image(filepath);
+
+            char done_signal = 'D';
+            MPI_Send(&done_signal, 1, MPI_CHAR, 0, TAG_DONE, MPI_COMM_WORLD);
+        }
+
+        MPI_Send(&local_read_pixels, 1, MPI_LONG, 0, 0, MPI_COMM_WORLD);
+        MPI_Send(&local_written_images, 1, MPI_LONG, 0, 0, MPI_COMM_WORLD);
+    }
 ```
 
 ## Seguridad de la red
