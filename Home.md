@@ -658,6 +658,28 @@ No obstante, es importante aclarar que si tomamos en cuenta los costos por mante
 
 [Computadora Xtreme PC Gaming Dragonfly White](https://www.cyberpuerta.mx/Computadoras/PC-s-de-Escritorio/Computadora-Xtreme-PC-Gaming-Dragonfly-White-AMD-Ryzen-5-8500G-32GB-1TB-SSD-Wi-Fi-Windows-11-Prueba-Teclado-Mouse-Monitor-de-23-8.html)
 
+Considerando que la fuente de alimentación del equipo Workstation Lenovo es de 300W, el de la Mini PC Lanix de 55W y asumiendo que el de la computadora Extreme PC Gaming DragonFly es de 500W (debido a que es el equipo con mejores componentes) y teniendo en cuenta que cada kWh tiene un costo de $0.809 MXN podemos realizar las siguientes estimaciones:
+
+Días por año: 260
+
+**300 W (0.3 kWh)**
+* Costo por hora = 0.3 × 0.809 = .2427
+* Costo diario = 0.2427 × 8 = .9416
+* Costo anual = 1.9416 × 260 = 04.82 MXN
+
+**55 W (0.055 kWh)**
+* Costo por hora = 0.055 × 0.809 = .044495
+* Costo diario = 0.044495 × 8 = .35596
+* Costo anual = 0.35596 × 260 = 2.55 MXN
+
+**500 W (0.5 kWh)**
+* Costo por hora = 0.5 × 0.809 = .4045
+* Costo diario = 0.4045 × 8 = .236
+* Costo anual = 3.236 × 260 = 40.96 MXN
+
+**Total anual**
+$504.82 + $92.55 + $840.96 = $1,438.33 MXN
+
 
 ## Métricas de desempeño
 ## Análisis de resultados
