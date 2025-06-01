@@ -66,7 +66,8 @@ En un nivel físico nuestra solución sigue el orden del siguiente diagrama:
 
 No obstante, el hecho de que las computadoras estén conectadas a una misma red representa solo el primer paso para que puedan operar en paralelo. Para la parte lógica, refiriéndonos a nivel de red, se optó por implementar un clúster MPICH sobre Ubuntu, con el fin de garantizar coherencia en las operaciones de procesamiento realizadas por cada equipo. Asimismo, como parte de la configuración de los nodos de la red, se consideró eficiente montar un servicio NFS. Esto permite que todas las computadoras compartan una carpeta común, a la cual pueden enviar las imágenes tras su procesamiento. De este modo, las imágenes resultantes son accesibles desde cualquier equipo, lo que conlleva importantes implicaciones en materia de seguridad de red, las cuales se abordarán a continuación.
 
-#### Configuración del cluster y servicio NFS
+### Configuración del cluster
+#### Definición de hostnames
 Dentro del archivo de configuración correspondiente a los hosts del sistema (/etc/hosts) definimos las ip's de los nodos que estarán presentes en nuestra red, definiendo como "ub0" al que será el nodo maestro encargado de gestionar a los nodos esclavos. Cabe resaltar que dicha configuración no es exclusiva del nodo maestro y que debe estar presente en todos los dispositivos presentes en la red. 
 
 ```
@@ -76,13 +77,14 @@ Dentro del archivo de configuración correspondiente a los hosts del sistema (/e
 192.168.133.102 ub2
 192.168.133.103 ub3
 ```
-
+#### Instalación de NFS
 Al nodo maestro, además de cumplir con su funcionalidad de procesar imágenes y dirigir al resto de nodos esclavos, también tomará el papel como de servidor NFS, entre otras cosas por ser el de más potencia de la red y por ende el más estable. Es por ello que necesitaremos instalar las dependencias necesarias con el comando siguiente.
 
 ```
 sudo apt-get install nfs-server
 ```
 
+#### Carpeta compartida
 Teniendo en cuenta lo anterior, el resto de los nodos de nuestra red deberán adquirir el papel de clientes de este servicio, por lo que habrá que instalar las dependencias necesarias para ello.
 
 ```
@@ -107,6 +109,7 @@ Finalmente, por parte del servidor tendremos que reiniciar el servicio para apli
 sudo service nfs-kernel-server restart
 ```
 
+#### Montado de la carpeta compartida en nodos esclavo
 Una vez configurado el servidor, tendremos que montar la carpeta compartida en los nodos esclavos de forma manual de la siguiente manera:
 
 ```
@@ -125,18 +128,21 @@ Posterior a ello, aplicamos la configuración para el montado de la carpeta con 
 sudo mount -a
 ```
 
+#### Usuario para correr los programas MPI
 Ahora, definimos un usuario con el mismo username y userid en cada uno de los nodos, definiendo como su "home directory" la carpeta compartida "/mirror". Teniendo en cuenta esto, tendremos que cambiar el usuario owner de la carpeta mirror por el que recién acabamos de crear. Para este ejemplo es llamado "mpiu".
 
 ```
 sudo chown mpiu /mirror
 ```
 
+#### Instalación del SSH Server
 De igual forma es necesario que todos los nodos de la red puedan conectarse por medio de ssh al servidor o nodo maestro, por lo que todos sin excepción deberán de instalar las dependencias correspondientes con el siguiente comando:
 
 ```
 sudo apt­-get install openssh-server
 ```
 
+#### Comunicación sin contraseñas entre nodos
 Para que los nodos de la red puedan comunicarse sin la necesidad de contraseñas es necesario definir llaves de acceso ssh. El primer paso para ello es iniciar sesión con el usuario que creamos en el nodo maestro. 
 
 ```
@@ -186,12 +192,14 @@ De igual forma, para ver los cambios reflejados tendremos que cerrar nuestra ses
 source ~/.bashrc 
 ```
 
+#### Instalación de GCC
 Para poder compilar nuestro codigo en el nodo maestro es necesario instalar el compilador correspondiente, es recomendable realizar la instalación dentro del directorio compartido "/mirror" ya que de esta forma los demás nodos también podrán disponer de el.
 
 ```
 sudo apt-get install build-essential
 ```
 
+#### Instalación de MPICH2
 De la misma forma que el compilador, es necesario tener la implementación de MPI instalada en cada uno de nuestros nodos.
 
 ```
@@ -205,6 +213,7 @@ which mpiexec
 which mpirun
 ```
 
+#### Machinefile
 Ahora, creamos un archivo llamado "machinefile" en el directorio home del usuario dedicado que creamos en pasos anteriores. Dicho archivo contendrá el nombre del nodo seguido de los procesos que llevará a cabo.
 
 ```
@@ -214,6 +223,7 @@ ub1    # this will spawn 1 process on ub1
 ub0    # this will spawn 1 process on ub0
 ```
 
+#### Pruebas
 Finalmente, para realizar pruebas podemos crear el siguiente archivo en nuestra carpeta compartida "/mirror"
 
 ```
