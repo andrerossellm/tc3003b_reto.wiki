@@ -637,12 +637,21 @@ Por otro lado, los dos equipos que componen la granja de computadoras tienen las
 * Sistema Operativo: macOS Sequoia v15.3.2
 
 **MacBookPro 2019 (Nodo esclavo)**
-Procesador: Intel Core i5
-Núcleos del procesador: 8
-Núcleos del GPU: 8 
-Threads físicos: 8
-Memoria RAM: 8 GB
-OS: Sequoia v.15.3.2
+* Procesador: Intel Core i5
+* Núcleos del procesador: 8
+* Núcleos del GPU: 8 
+* Threads físicos: 8
+* Memoria RAM: 8 GB
+* OS: Sequoia v.15.3.2
+
+No obstante, es importante aclarar que si tomamos en cuenta los costos por mantener funcionales ambos equipos de computo por un periodo de un año, la comparativa con la instancia de AWS estaría sumamente desbalanceada, ya que ninguno de ellos cuenta con características dedicadas al procesamiento constante de archivos. Es por esto que para tener una métrica más realista decidimos tomar en cuenta los siguientes dispositivos como referencia, los cuales son un tanto más dedicados a estos propósitos.
+
+<img width="1342" alt="Screenshot 2025-06-01 at 2 45 27 p m" src="https://github.com/user-attachments/assets/f0c232d5-27ba-4736-a10b-5a974dc755e1" />
+
+<img width="1333" alt="Screenshot 2025-06-01 at 2 45 47 p m" src="https://github.com/user-attachments/assets/81c7811e-714b-4457-9189-6b66774afd81" />
+
+<img width="1353" alt="Screenshot 2025-06-01 at 2 46 21 p m" src="https://github.com/user-attachments/assets/587da063-3cbe-4bea-a96d-6a848fa7cd06" />
+
 
 
 ## Métricas de desempeño
