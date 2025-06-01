@@ -613,6 +613,38 @@ El primer paso de seguridad que se tomó para la creación de esta granja de com
 Como medida complementaria, se realizó un proceso de subneteo, de manera que todos los nodos pertenecen a una misma familia de direcciones IP. Esto garantiza que únicamente estos dispositivos puedan comunicarse entre sí, reforzando así la seguridad de la red.
 Por otro lado, y como se mencionó en secciones anteriores, se implementó un servicio NFS que permite a todos los nodos compartir una carpeta común, en la cual se almacenan las imágenes procesadas. Este aspecto es especialmente relevante para la seguridad de la información contenida en la red, ya que, en caso de que alguno de los nodos falle o se apague, las imágenes seguirán estando disponibles desde los nodos restantes gracias a dicha carpeta compartida. El hecho de que la información esté distribuida de esta manera en la red disminuye significativamente el riesgo de pérdida de datos, lo cual representa una gran ventaja de nuestra solución.
 
+## Costos operativos
+Como se mencionó en la introducción de esta wiki, el principal objetivo de este proyecto es el de comparar la rentabilidad de un servicio de procesamiento y almacenaje en la nube, como lo puede ser AWS, con la granja de computadoras realizando un procesamiento en paralelo. La instancia de AWS que tomamos para realizar la comparación se realizó con las siguientes especificaciones:
+
+* Región: México (Querétaro)
+* Tipo de instancia: c5.2xlarge (optimizada para cómputo)
+* Sistema operativo: Linux
+* Uso previsto: Carga de trabajo constante
+* Tenencia: Instancia dedicada (Dedicated Instance)
+* Estrategia de precios: Bajo demanda (On-Demand), 40 horas semanales
+* Almacenamiento: 50 GB en EBS
+* Transferencia de datos: Sin tráfico entrante, saliente ni intra-región
+
+Por otro lado, los dos equipos que componen la granja de computadoras tienen las siguientes características:
+
+**MacBookPro 2024 (Nodo maestro)**
+* Procesador: Apple M4
+* Núcleos de CPU: 10 (6 de alto rendimiento y 4 de eficiencia)
+* Núcleos de GPU: 16
+* Threads físicos: 10
+* Memoria RAM: 16 GB (unificada)
+* Almacenamiento: 512 GB SSD
+* Sistema Operativo: macOS Sequoia v15.3.2
+
+**MacBookPro 2019 (Nodo esclavo)**
+Procesador: Intel Core i5
+Núcleos del procesador: 8
+Núcleos del GPU: 8 
+Threads físicos: 8
+Memoria RAM: 8 GB
+OS: Sequoia v.15.3.2
+
+
 ## Métricas de desempeño
 ## Análisis de resultados
 ## Conclusiones
