@@ -408,6 +408,19 @@ Una vez se ha determinado el número de threads con el que se estará trabajando
 }
 ```
 
+Además retomando el servicio NFS explicado en secciones anteriores, es aquí donde podemos ver su aplicación real, ya que cada uno de los nodos subirá las imágenes resultantes a la carpeta compartida que poseen todos los nodos de la red, haciendo que la información este disponible en todo momento, haciéndola más difícil de perder o corromper.
+
+```
+    snprintf(gray_out, sizeof(gray_out), "/mirror/loco/output/%s_gray.bmp", base_name);
+    snprintf(hmirror_out, sizeof(hmirror_out), "/mirror/loco/output/%s_hmirror.bmp", base_name);
+    snprintf(vmirror_out, sizeof(vmirror_out), "/mirror/loco/output/%s_vmirror.bmp", base_name);
+    snprintf(gray_vmirror_out, sizeof(gray_vmirror_out), "/mirror/loco/output/%s_gray_vmirror.bmp", base_name);
+    snprintf(gray_hmirror_out, sizeof(gray_hmirror_out), "/mirror/loco/output/%s_gray_hmirror.bmp", base_name);
+    snprintf(blur_out, sizeof(blur_out), "/mirror/loco/output/%s_blur.bmp", base_name);
+```
+
+Finalmente cabe resaltar que para las estadísticas de pixeles leídos y escritos en este nivel, se empleo la función ```#pragma omp atomic``` la cual asegura que la suma a las variables que almacenan los datos de los pixeles no causen "race conditions", limitando la posibilidad de que otro hilo acceda a la variable, antes de que el primero haya terminado de escribir su valor para la suma.
+
 ## Seguridad de la red
 El primer paso de seguridad que se tomó para la creación de esta granja de computadoras fue definir la red sobre la cual operaría como una LAN, en la que todos los dispositivos están conectados físicamente mediante cables Ethernet a un switch centralizado. Esta configuración ofrece como principal ventaja que ningún dispositivo ajeno, que no esté conectado directamente al switch principal, pueda acceder a la red.
 Como medida complementaria, se realizó un proceso de subneteo, de manera que todos los nodos pertenecen a una misma familia de direcciones IP. Esto garantiza que únicamente estos dispositivos puedan comunicarse entre sí, reforzando así la seguridad de la red.
