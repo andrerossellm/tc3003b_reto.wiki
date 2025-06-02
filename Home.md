@@ -693,6 +693,18 @@ Como se podrá intuir en este punto, uno de los puntos focales del proyecto es e
 
 Según lo observado después de realizar las pruebas correspondientes se pueden inferir dos cosas: que el tiempo de ejecución se ve reducido considerablemente al aumentar el número de threads hasta un rango de 10, y que los costos operativos de una ejecución con las características específicas de esta muestra favorecen ampliamente al procesamiento local en paralelo sobre los servicios de AWS. Bajo estas condiciones, la ejecución local resulta ser la opción más conveniente desde el punto de vista económico para tareas similares.
 
+## Interfaz de usuario
+Además de hacer eficiente el procesamiento de imágenes de forma paralela, uno de los objetivos del proyecto es ofrecer una interfaz de usuario intuitiva mediante la cual se puedan cargar las imágenes que se desean procesar, visualizar el porcentaje de avance del proceso, así como para representar de forma sencilla los resultados finales una vez concluida la operación. Dicha interfaz se encuentra montada en la carpeta compartida mediante NFS. Esto es lo que hace posible que las imágenes cargadas a dicha interfaz sean accesibles a cada uno de los nodos de la red para su procesamiento.
+
+![WhatsApp Image 2025-06-02 at 13 19 28](https://github.com/user-attachments/assets/964f9dda-326a-4d27-a2e9-9c556162b18f)
+Vista uncial de la interfaz. 
+
+![WhatsApp Image 2025-06-02 at 13 19 28 (1)](https://github.com/user-attachments/assets/5a3bab96-193d-487c-ab42-d9fd2a1ee6ef)
+Vista una vez se han cargado la carpeta con las imágenes.
+
+![WhatsApp Image 2025-06-02 at 13 19 29](https://github.com/user-attachments/assets/230b10e7-c559-47de-b8f3-53d83d4c74f4)
+
+
 ## Análisis de resultados
 ## Conclusiones
 
