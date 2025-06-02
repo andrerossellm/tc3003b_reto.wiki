@@ -707,6 +707,16 @@ Vista una vez se han cargado la carpeta con las imágenes.
 Vista de los resultados. 
 ![WhatsApp Image 2025-06-02 at 13 19 29](https://github.com/user-attachments/assets/230b10e7-c559-47de-b8f3-53d83d4c74f4)
 
+### Entradas y salidas
+Una vez presentada la interfaz resulta más sencillo discernir las entradas y salidas de nuestra solución. Donde la interfaz espera recibir la ruta de la carpeta con las imágenes a procesar, para después devolver, una vez terminada la ejecución, mostrar estadísticas como lo son:
+* Tiempo que tardo la ejecucion
+* Total de imágenes leídas
+* Total de imágenes escritas
+* Total de píxeles leidos
+* Total de píxeles escritos
+* Píxeles procesados por segundo
+* Data procesada por segundo
+* Total estimado de MIPS
 
 ## Análisis de resultados
 ## Conclusiones
