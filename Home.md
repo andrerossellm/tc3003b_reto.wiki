@@ -696,7 +696,7 @@ Según lo observado después de realizar las pruebas correspondientes se pueden 
 ## Interfaz de usuario
 Además de hacer eficiente el procesamiento de imágenes de forma paralela, uno de los objetivos del proyecto es ofrecer una interfaz de usuario intuitiva mediante la cual se puedan cargar las imágenes que se desean procesar, visualizar el porcentaje de avance del proceso, así como para representar de forma sencilla los resultados finales una vez concluida la operación. Dicha interfaz se encuentra montada en la carpeta compartida mediante NFS. Esto es lo que hace posible que las imágenes cargadas a dicha interfaz sean accesibles a cada uno de los nodos de la red para su procesamiento.
 
-Vista uncial de la interfaz. 
+Vista inicial de la interfaz. 
 ![WhatsApp Image 2025-06-02 at 13 19 28](https://github.com/user-attachments/assets/964f9dda-326a-4d27-a2e9-9c556162b18f)
 
 
