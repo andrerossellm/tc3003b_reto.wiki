@@ -704,7 +704,7 @@ Vista una vez se han cargado la carpeta con las imágenes.
 ![WhatsApp Image 2025-06-02 at 13 19 28 (1)](https://github.com/user-attachments/assets/5a3bab96-193d-487c-ab42-d9fd2a1ee6ef)
 
 
-Vista de los resultados. 
+Vista de los resultados, donde a su vez se incluye un análisis de los costos comparándolo con los servicios ofrecidos por AWS. 
 ![WhatsApp Image 2025-06-02 at 13 19 29](https://github.com/user-attachments/assets/230b10e7-c559-47de-b8f3-53d83d4c74f4)
 
 ### Entradas y salidas
