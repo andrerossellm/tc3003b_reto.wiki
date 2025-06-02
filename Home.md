@@ -718,7 +718,7 @@ Una vez presentada la interfaz resulta más sencillo discernir las entradas y sa
 * Data procesada por segundo
 * Total estimado de MIPS
 
-Donde el total estimado de MIPS se calcula empleando la siguiente fórmula:
+Donde el total estimado de MIPS se calculó empleando la siguiente metodología. 
 
 ```
 double elapsed = stop_time - start_time;
