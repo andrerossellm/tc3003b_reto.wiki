@@ -718,6 +718,15 @@ Una vez presentada la interfaz resulta más sencillo discernir las entradas y sa
 * Data procesada por segundo
 * Total estimado de MIPS
 
+Donde el total estimado de MIPS se calcula empleando la siguiente fórmula:
+
+```
+double elapsed = stop_time - start_time;
+long written_pixels = total_read_pixels * 6;
+long total_data_bytes = (total_read_pixels * 3) + (written_pixels * 3);
+MIPS = (total_data_bytes × 20) / (elapsed_time × 1,000,000)
+```
+
 ## Análisis de resultados
 ## Conclusiones
 
