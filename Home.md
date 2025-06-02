@@ -727,6 +727,16 @@ long total_data_bytes = (total_read_pixels * 3) + (written_pixels * 3);
 MIPS = (total_data_bytes × 20) / (elapsed_time × 1,000,000)
 ```
 
+De igual forma en dado caso de que se quiera ejecutar programa de forma regular podemos emplear el siguiente comando:
+```
+mpicc -fopenmp main.c image_utils.c -o main
+```
+
+Y se realiza la ejecución con:
+```
+mpirun -n 4 machinefile folderPath
+```
+
 ## Análisis de resultados
 ## Conclusiones
 
