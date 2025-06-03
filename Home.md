@@ -678,13 +678,13 @@ Días por año: 260
 * Costo diario = 0.044495 × 8 = .35596
 * Costo anual = 0.35596 × 260 = 92.55 MXN
 
-**500 W (0.5 kWh)**
-* Costo por hora = 0.5 × 0.809 = .4045
-* Costo diario = 0.4045 × 8 = .236
-* Costo anual = 3.236 × 260 = 840.96 MXN
+**800 W (0.8 kWh)**
+* Costo por hora = 0.8 × 0.809 = 0.6472
+* Costo diario = 0.6472 × 8 = 5.1776
+* Costo anual = 5.1776 × 260 = 1,346.18 MXN
 
 **Total anual**
-$504.82 + $92.55 + $840.96 = $1,438.33 MXN
+$504.82 + $92.55 + $1,346.18 = $1,943.55 MXN
 
 ## Métricas de desempeño
 Como se podrá intuir en este punto, uno de los puntos focales del proyecto es el número de threads con el que se lleva a cabo el procesamiento de las imágenes. Es por ello que para denotar la mejora en el tiempo al usar paralelización,realizamos diferentes ejecuciones variando el número de threads, de forma en que se pueda apreciar la diferencia entre usar esta metodología y no hacerlo. Dichas métricas se obtuvieron usando como muestra un banco de 100 imágenes un kernel size de 21, esto para que las ejecuciones no fueran tan tardadas, de forma que pudiéramos obtener prontos resultados. 
@@ -750,5 +750,41 @@ El banco de imágenes con el que realizamos pruebas consta de 600 imágenes. Al 
 A su vez, es importante conocer en detalle el almacenamiento necesario para poder realizar una ejecución de estas características, donde la carpeta de input pesa alrededor de **18.74 GB**, mientras que la de salida tendrá un peso aproximado de **112.44 GB**. Por lo que es fundamental que cada uno de los nodos de nuestra red cuenten con el espacio de memoria suficiente para poder almacenar las imágenes correspondientes en la carpeta compartida.  
 
 ## Conclusiones
+
+Consideramos que según los resultados obtenidos pro nuestra solución, hemos demostrado  de manera contundente las ventajas significativas que ofrece una solución de procesamiento distribuido local mediante una granja de computadoras, en comparación con los servicios tradicionales en la nube como AWS.
+
+### Ventajas Operativas
+
+**Rendimiento y Control Total**
+La implementación de la arquitectura maestro-esclavo con paralelización a dos niveles (red y threads) ha permitido alcanzar un rendimiento excepcional de **5.61×10⁶ píxeles procesados por segundo** y una capacidad de procesamiento de datos de **1.686×10⁸ bytes por segundo**. Este nivel de rendimiento se logró mediante el control directo sobre los recursos de hardware, algo que no es posible obtener con la misma granularidad en servicios en la nube.
+
+**Escalabilidad Horizontal Eficiente**
+La configuración del clúster MPICH permitió distribuir eficientemente el procesamiento de 600 imágenes de entrada, generando 3,600 imágenes procesadas (6 transformaciones por imagen original). La paralelización con OpenMP a nivel de threads optimizó el uso de los núcleos disponibles en cada nodo, demostrando que el aumento de threads hasta 10 reduce considerablemente los tiempos de ejecución.
+
+**Seguridad y Disponibilidad de Datos**
+La implementación del servicio NFS garantiza que las imágenes procesadas estén disponibles desde cualquier nodo de la red, proporcionando redundancia natural y reduciendo significativamente el riesgo de pérdida de datos. La configuración de red LAN con subneteo asegura que solo los dispositivos autorizados puedan acceder al sistema, ofreciendo un nivel de seguridad superior al control que se tendría sobre una instancia en la nube.
+
+### Ventajas Económicas
+
+**Reducción Drástica de Costos Operativos**
+Nuestro análisis de costos revela una diferencia económica sustancial entre ambas soluciones:
+
+- **AWS (instancia c5.2xlarge)**: $20,497.83 MXN anuales
+- **Granja de computadoras local**: $1,943.55 MXN anuales en consumo eléctrico
+
+Esto representa un **ahorro del 90.5%** en costos operativos anuales, una diferencia de **$18,554.28 MXN** que justifica ampliamente la inversión inicial en hardware dedicado.
+
+**Eliminación de Dependencias Externas**
+Al no depender de servicios en la nube, se eliminan los costos variables asociados con el tráfico de datos, almacenamiento externo y tarifas por uso intensivo. El modelo de costos se vuelve predecible y controlable, basado únicamente en el consumo eléctrico de los equipos.
+
+### Sostenibilidad a Largo Plazo
+
+Es por ello que nuestra solución demuestra ser más sostenible económicamente a largo plazo. Mientras que los costos de AWS se mantienen constantes año tras año, los costos de la granja local se amortizan con el tiempo, especialmente considerando que el hardware puede utilizarse para múltiples propósitos y tiene una vida útil extendida.
+
+### Consideraciones Finales
+
+Este proyecto ha validado que, para tareas de procesamiento masivo y repetitivo como el tratamiento de imágenes, una infraestructura local bien diseñada puede superar significativamente a las soluciones en la nube tanto en términos de rendimiento como de costos. La combinación de tecnologías como MPI, OpenMP y NFS ha demostrado ser una alternativa viable y superior para organizaciones que requieren procesamiento intensivo de manera regular.
+
+La implementación exitosa de esta granja de computadoras establece un precedente para futuras soluciones de procesamiento distribuido, demostrando que es posible alcanzar niveles enterprise de rendimiento y confiabilidad utilizando recursos locales optimizados, con ahorros sustanciales y mayor control sobre la infraestructura computacional.
 
 
