@@ -738,5 +738,17 @@ mpirun -n 4 machinefile folderPath
 ```
 
 ## Análisis de resultados
+El banco de imágenes con el que realizamos pruebas consta de 600 imágenes. Al aplicarse a cada una de ellas las 6 funciones descritas con anterioridad en este reporte obtenemos los siguientes resultados:
+* Total de imágenes leídas: 600
+* Total de imágenes escritas: 3600
+* Total de píxeles leídos: 3.10 GP
+* Total de píxeles escritos: 18.58 GP
+* Pixeles procesados por segundo: 5.61e+06
+* Data procesada por segundo: 1.686e+08
+* Total estimado de MIPS: 2.05e+02
+
+A su vez, es importante conocer en detalle el almacenamiento necesario para poder realizar una ejecución de estas características, donde la carpeta de input pesa alrededor de **18.74 GB**, mientras que la de salida tendrá un peso aproximado de **112.44 GB**. Por lo que es fundamental que cada uno de los nodos de nuestra red cuenten con el espacio de memoria suficiente para poder almacenar las imágenes correspondientes en la carpeta compartida.  
+
 ## Conclusiones
+
 
