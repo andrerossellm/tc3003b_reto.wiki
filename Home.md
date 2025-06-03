@@ -816,7 +816,7 @@ Los resultados obtenidos, aunque con limitaciones en rendimiento temporal, **val
 
 ## Conclusiones
 
-Consideramos que según los resultados obtenidos pro nuestra solución, hemos demostrado  de manera contundente las ventajas significativas que ofrece una solución de procesamiento distribuido local mediante una granja de computadoras, en comparación con los servicios tradicionales en la nube como AWS.
+Consideramos que según los resultados, hemos demostrado  de manera contundente las ventajas significativas que ofrece una solución de procesamiento distribuido local mediante una granja de computadoras, en comparación con los servicios tradicionales en la nube como AWS.
 
 ### Ventajas Operativas
 
